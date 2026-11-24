@@ -6,16 +6,18 @@
 ## DSH
 
 DSH 原生 bundle 向随包技能追加“DSH 宿主上下文”，并注册绑定本地 `spawn` provider 的
-`ks_subagent`。当前会话有此宿主上下文时，按可见工具选择成套的 DSH 原生派发和控制能力。
+`ks_subagent`。可选组件不受宿主支持时会给出装载提示。当前会话有此宿主上下文时，
+按可见工具选择成套的 DSH 原生派发和控制能力。
 
-- `0.2.2-rc.1` 的实验性 Agent Teams 会话在提供 `spawn_teammate` 时用它创建队友，配合该会话的 Team 工具。
-- 其他会话优先用 `ks_subagent`，该组件关闭时使用宿主可见的 `subagent`。DSH `0.2.2-rc.2` 的
-  Agent Teams 也使用这一套具名子代理工具。通过 `list_agents` 和 `send_message` 管理子代理，
+- 会话提供 `spawn_teammate` 的实验性 Agent Teams 模式使用它创建队友，配合该会话的 Team 工具。
+- 其他会话优先用 `ks_subagent`，该组件关闭或不可用时使用宿主可见的 `subagent`。
+  通过 `list_agents` 和 `send_message` 管理子代理，
   `wait_agent` 和 `interrupt_agent` 按当前会话实际提供的工具使用，并读取宿主的完成通知。
 
 原生工具的受理回执只证明接收了任务。记录工具返回的子代理名称或会话 ID，再通过状态回读
 和首个职责范围内的真实产出确认启动。需要恢复时先查询原执行单元，沿用宿主身份续接。
-派发或配套控制能力不可用时记录缺口，执行已有失败处理规则。
+实际工具名称或 schema 不同时，以当前宿主提供的说明为准。派发或配套控制能力不可用时记录缺口，
+执行已有失败处理规则。
 
 ## Codex 与其他宿主
 

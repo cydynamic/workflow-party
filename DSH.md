@@ -7,7 +7,9 @@ Workflow Party 的 DSH 索引提供两个可独立安装的插件。
 
 ## 使用
 
-支持 DSH `0.2.2-rc.1` 和 `0.2.2-rc.2`。通过 Node.js 运行 DSH 时，需要 24.9 以上。
+DSH 兼容声明为 `>=0.2.2-rc.1`，允许后续版本安装。通过 Node.js 运行 DSH 时，需要 24.9 以上。
+技能和协调适配器使用当前宿主随附的官方组件。可选协调组件不受支持时会记录原因，
+由技能按当前会话可见的原生工具继续协调。宿主 API 出现破坏性变化时仍可能需要适配。
 
 在 DSH 插件安装界面导入发布后的 Workflow Party Git 仓库，或执行
 `dsh plugin --profile web add github:cydynamic/workflow-party`。
@@ -24,8 +26,7 @@ Discover → Add index source，填写发布后的 `dsh/index.json` HTTPS 地址
 
 Installed 中的 `kaleidosphere-subagent` 组件提供 `ks_subagent`，用于将已授权的独立工作
 派给 DSH 本地子代理。关闭组件后仍可使用 KS 的技能和 CLI。协调时可以使用会话提供的
-原生子代理工具。DSH `0.2.2-rc.2` 的 Agent Teams 使用同一套具名子代理工具。
-`0.2.2-rc.1` 的实验性 Agent Teams 会话可使用 `spawn_teammate` 和配套的 Team 工具。
+原生子代理工具。按当前会话实际提供的派发、查询和消息工具执行协调。
 
 ## 构建与索引
 
@@ -49,4 +50,4 @@ KFC 由个人版源码仓的 `scripts/release-marketplace.js <marketplace-root>`
 再提交索引并推送这两个提交后，远程导入地址才包含新产物。
 
 原生协议依据 DSH 官方的 bundle、skill provider、subagent 和插件索引文档。
-DSH 升级后需重新执行兼容性验证。
+本文的兼容范围表示允许装载，已执行的运行验证与未来版本的 API 兼容性分别记录。
