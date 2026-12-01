@@ -18,14 +18,13 @@ KaleidoSphere 是面向人机协同的、插件化的 AI 工作资源协调层�
 它不是 KS 的完整定义，也不代表其他规划中能力已经可用。介绍 KS 时，先说明这一
 目标，再明确当前可用能力和其他专项能力的实际状态。
 
-## KS CLI 前置条件
+## KS CLI Runtime Contract
 
-执行任何项目资产操作前，先运行 `ks --version`。对已登记项目，在读取、调整、迁入或
-继续开发前，先运行 `ks project check --id <project-id> --json`，再根据返回的 `compliant`、
-失败项和修复建议决定下一步。若命令不可用或版本不符合当前
-plugin 随附版本，读取同目录的 [KS CLI 安装说明](references/ks-cli.md)，使用该
-plugin 内随附的 npm tarball 安装后再次检查。安装或复检失败时停止，不得改为直接
-读写 `$KS_HOME`。
+执行依赖 CLI 的操作前，调用当前 plugin 随附的 `skills/runtime-helper/scripts/ensure-runtime.js --json`。
+检查器运行 `ks --version`，仅在版本缺失或不匹配时用本 plugin 随附的 npm tarball 安装，并精确复检。
+安装或复检失败时停止，不得直接读写 `$KS_HOME`。详见 [KS CLI 安装说明](references/ks-cli.md)。
+
+对已登记项目先检查合规性，再按结果决定下一步。会话在调整工作空间时中断，先查看该项目的搬迁状态，恢复已确认的计划后再验收。
 
 ## 处理原则
 
@@ -68,6 +67,9 @@ ks workspace list
 ks project create --workspace <id> --name <kebab-case-name> [--git-name <name> --git-email <email>]
 ks project register --workspace <id> --name <kebab-case-name> --path <path> --layout direct
 ks project update --id <project-id> [--name <kebab-case-name>] [--workspace <id>] [--path <existing-git-repository>]
+ks project move --id <project-id> --workspace <id> [--preserve-worktree]
+ks project move --id <project-id> --apply --plan <plan-id>
+ks project move --id <project-id> --status
 ks project tag <add|remove> --id <project-id> --tag <lowercase-kebab-case>
 ks project tag list --id <project-id>
 ks project alias <add|remove> --id <project-id> --alias <single-line-name>
@@ -75,7 +77,7 @@ ks project alias list --id <project-id>
 ks project describe --id <project-id> (--summary <single-line-text>|--clear)
 ks project lifecycle set --id <project-id> --state <active|paused|archived>
 ks project inspect --id <project-id>
-ks project resolve --path <path>
+ks project resolve --path <path> [--lifecycle <state>]
 ks project check --id <project-id>
 ks project migrate --id <project-id> --to-layout worksite [--extract-context] [--preserve-worktree] [--apply --plan <plan-id>]
 ks project adopt --source <external-git-root> --workspace <id> --name <kebab-case-name> [--tag <tag>] [--alias <name>] [--summary <text>] [--preserve-worktree]
@@ -109,7 +111,16 @@ CLI 检测到重复标题会拒绝写入，而不会静默删除或改写用户�
 不能先手工移动再假装它已经是受管项目。
 
 `project update` 仅修正已有登记，不移动项目文件；必须用 `--id` 指定登记项。指定的新路径
-必须是目标工作空间内已存在的 Git 仓库，避免登记与实际项目脱节。
+必须是目标工作空间内已存在的 Git 仓库。标准开发现场的登记修复同时核对并同步项目描述文件，拒绝接管属于其他项目的现场。
+
+## 调整已登记项目的工作空间
+
+项目归属、登记、归档和开发现场结构的变更必须走 KS 流程。流程不支持、预检失败或当前计划未获确认时，停止变更并报告现场状态，禁止自行手搬、改登记、归档、拆除或重建来绕过流程。
+
+1. 核对项目 ID 和现行开发现场。对同一文件系统中的标准开发现场，使用 `project move` 生成搬迁方案。向用户展示原址、新址和项目本体路径的变化，提醒核对已知的外部路径引用。搬迁保留原项目身份、内外 Git 和上下文，外部应用配置需单独处理。
+2. 如预检发现未提交工作，先展示相关文件，得到用户明确同意保留后，才使用 `--preserve-worktree` 重新计划。用户调整目标时保持此前约束，重新生成计划。只执行用户确认的当前计划。
+3. 执行中断后，用 `project move --status` 核对位置和计划状态。处于 `applying` 时按同一已确认计划继续，完成前不发起另一项搬迁。无法确认现场归属时停止并报告。
+4. 完成后回读项目登记、检查合规性，并从新内层路径定位回原项目 ID。按路径定位有重叠时优先返回现行项目。查历史可显式指定 `archived`，日常按语义查找优先查 `active`，查找过程只读。
 
 ## 外部项目接手
 
