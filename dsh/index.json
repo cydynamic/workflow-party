@@ -6,11 +6,58 @@
   },
   "plugins": [
     {
+      "name": "dsh-kfc-plugin",
+      "title": "KFC Personal Plugin",
+      "description": "Personal KFC workflow coordinator with local state and worker registry.",
+      "author": "cydynamic",
+      "versions": [
+        {
+          "version": "0.1.3",
+          "publishTimestamp": 1795500513,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cydynamic/workflow-party",
+            "commit": "77079cef464ba87ab0ff340cb5535d8fdb04e6cb",
+            "path": "dsh/kfc-plugin"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1794556031,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cydynamic/workflow-party",
+            "commit": "7b6bfb03a92cf5f50517285821874536b3534921",
+            "path": "dsh/kfc-plugin"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.1 || 0.2.2-rc.2"
+          }
+        }
+      ]
+    },
+    {
       "name": "dsh-kaleidosphere",
       "title": "KaleidoSphere",
       "description": "KaleidoSphere skills and native DeepSeek Harness coordination.",
       "author": "cydynamic",
       "versions": [
+        {
+          "version": "0.4.9",
+          "publishTimestamp": 1796126921,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cydynamic/workflow-party",
+            "commit": "57239e04e375086d2dd5224f5bdbc72eda77e119",
+            "path": "dsh/kaleidosphere"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        },
         {
           "version": "0.4.8",
           "publishTimestamp": 1795500513,
@@ -91,40 +138,6 @@
         }
       ],
       "icon": "kaleidosphere/assets/logo.png"
-    },
-    {
-      "name": "dsh-kfc-plugin",
-      "title": "KFC Personal Plugin",
-      "description": "Personal KFC workflow coordinator with local state and worker registry.",
-      "author": "cydynamic",
-      "versions": [
-        {
-          "version": "0.1.3",
-          "publishTimestamp": 1795500513,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/cydynamic/workflow-party",
-            "commit": "77079cef464ba87ab0ff340cb5535d8fdb04e6cb",
-            "path": "dsh/kfc-plugin"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.1"
-          }
-        },
-        {
-          "version": "0.1.2",
-          "publishTimestamp": 1794556031,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/cydynamic/workflow-party",
-            "commit": "7b6bfb03a92cf5f50517285821874536b3534921",
-            "path": "dsh/kfc-plugin"
-          },
-          "engines": {
-            "dsh": "0.2.2-rc.1 || 0.2.2-rc.2"
-          }
-        }
-      ]
     }
   ]
 }
