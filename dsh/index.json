@@ -46,6 +46,19 @@
       "author": "cydynamic",
       "versions": [
         {
+          "version": "0.4.10",
+          "publishTimestamp": 1796175563,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/cydynamic/workflow-party",
+            "commit": "891c213d7826cbbec737d2e47e69903958bb0f02",
+            "path": "dsh/kaleidosphere"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        },
+        {
           "version": "0.4.9",
           "publishTimestamp": 1796126921,
           "source": {
