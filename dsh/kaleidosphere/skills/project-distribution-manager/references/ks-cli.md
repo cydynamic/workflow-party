@@ -19,5 +19,4 @@ node <plugin-root>/skills/runtime-helper/scripts/ensure-runtime.js --json
 检查器会运行 `ks --version`；仅当版本与当前 plugin 的
 `kaleidosphere-<version>.tgz` 不一致时，才执行
 `npm install --global <plugin-root>/resources/kaleidosphere-<version>.tgz` 并复检。Windows
-下当前 shell 找不到 `ks` 时，先确认 npm global bin 已在 `PATH`。不能通过手工修改 KS
-注册表替代安装。
+下当前 shell 找不到 `ks` 时，先确认 npm 全局安装目录已在 `PATH`。若 PowerShell 阻止运行 `ks.ps1`，使用 npm 安装生成的 `ks.cmd`。不能通过手工修改 KS 注册表替代安装。

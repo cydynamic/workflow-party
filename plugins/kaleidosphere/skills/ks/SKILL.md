@@ -70,7 +70,7 @@ description: KaleidoSphere 的统一轻量入口与能力路由入口。适用�
 
 ### 项目资产与开发现场
 
-创建、登记、查找、接手、迁入、移动、复制、归类项目，或查询受管项目、副本、工作空间、开发现场位置时，路由到 `project-distribution-manager`。
+创建、登记、查找、接手、迁入、移动、复制、归类项目，查询开发现场或副本，或登记、查询、调整工作空间时，路由到 `project-distribution-manager`。
 
 先理解用户要解决的问题。用户显式调用 KS，且要查找或确认的对象可能与项目有关时，先转交 `project-distribution-manager` 只读查找。用途、宿主或大概叫法都可以作为线索。
 

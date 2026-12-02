@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { runHostCommand } = require('./host-command');
 
 function option(args, name) {
   const index = args.indexOf(name);
@@ -13,7 +13,7 @@ function option(args, name) {
 }
 
 function command(command, args) {
-  const result = spawnSync(command, args, { encoding: 'utf8' });
+  const result = runHostCommand(command, args, { encoding: 'utf8' });
   if (result.error) return { ok: false, output: '', error: result.error.message };
   if (result.status !== 0) return { ok: false, output: '', error: (result.stderr || result.stdout || '').trim() };
   return { ok: true, output: result.stdout.trim() };
@@ -56,8 +56,7 @@ function main() {
     };
   }
 
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const install = command(npm, ['install', '--global', tarball.path]);
+  const install = command('npm', ['install', '--global', tarball.path]);
   if (!install.ok) throw new Error(`failed to install bundled KS runtime: ${install.error}`);
 
   const afterVersion = currentKsVersion();

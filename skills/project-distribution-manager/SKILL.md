@@ -68,6 +68,8 @@ KaleidoSphere 是面向人机协同的、插件化的 AI 工作资源协调层�
 ks init
 ks workspace add --id <id> --path <path>
 ks workspace list
+ks workspace update --id <id> --path <existing-directory>
+ks workspace update --id <id> --apply --plan <plan-id>
 ks project create --workspace <id> --name <kebab-case-name> [--git-name <name> --git-email <email>]
 ks project register --workspace <id> --name <kebab-case-name> --path <path> --layout direct
 ks project update --id <project-id> [--name <kebab-case-name>] [--workspace <id>] [--path <existing-git-repository>]
@@ -116,6 +118,12 @@ CLI 检测到重复标题会拒绝写入，而不会静默删除或改写用户�
 
 `project update` 仅修正已有登记，不移动项目文件；必须用 `--id` 指定登记项。指定的新路径
 必须是目标工作空间内已存在的 Git 仓库。标准开发现场的登记修复同时核对并同步项目描述文件，拒绝接管属于其他项目的现场。
+
+## 登记与改配工作空间
+
+首次初始化的工作空间登记为空。需要登记时，先回读现有空间并按[填写示例](references/workspace-examples.md)使用用户确认的名称和绝对路径，通过 CLI 登记。每个名称也是唯一 ID，各目录可使用不同根目录或盘符。
+
+改配已有空间先用 `ks workspace update` 预览，向用户展示原路径、新路径和阻塞项目，说明只改变工作空间的登记路径。即使用户已提出改配，也必须在调用 `--apply` 前再次询问，收到明确确认后才能应用当前方案。若有项目会失去合法归属，停止改配并说明影响。不得自行移动项目文件或改写项目登记来绕过阻塞。应用后回读工作空间列表。
 
 ## 调整已登记项目的工作空间
 
