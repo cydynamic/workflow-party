@@ -1,6 +1,6 @@
 {
   "name": "workflow-party",
-  "version": "0.4.11",
+  "version": "0.4.12",
   "description": "KaleidoSphere skills and native DeepSeek Harness coordination.",
   "icon": "dsh/kaleidosphere/assets/logo-dsh.png",
   "type": "commonjs",
@@ -9,15 +9,26 @@
     "dsh/kaleidosphere/",
     "DSH.md",
     "README.md",
-    "README_CN.md"
+    "README_CN.md",
+    "pi/kaleidosphere/",
+    "plugins/kaleidosphere/",
+    "PI.md"
   ],
   "engines": {
-    "node": ">=24.9.0",
+    "node": ">=22.19.0",
     "dsh": ">=0.2.2-rc.1"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "pi": {
+    "extensions": [
+      "./pi/kaleidosphere/ks.mjs"
+    ],
+    "skills": [
+      "./plugins/kaleidosphere/skills"
+    ]
   }
 }
